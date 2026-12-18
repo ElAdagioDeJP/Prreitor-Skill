@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prreitor"
+  short_description: "Senior+QA PR reviewer that posts detailed comments on GitHub"

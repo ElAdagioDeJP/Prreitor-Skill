@@ -1,0 +1,15 @@
+{
+  "name": "eladagiodejp",
+  "description": "Prreitor: senior+QA GitHub PR reviewer that comments on your PRs.",
+  "owner": {
+    "name": "ElAdagioDeJP",
+    "url": "https://github.com/ElAdagioDeJP"
+  },
+  "plugins": [
+    {
+      "name": "prreitor",
+      "source": "./",
+      "description": "Expert PR review on GitHub: detailed posted comments with reasons, iterative rounds, conditional merge on explicit /prreitor."
+    }
+  ]
+}

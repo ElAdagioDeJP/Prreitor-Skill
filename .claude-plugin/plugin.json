@@ -1,0 +1,22 @@
+{
+  "name": "prreitor",
+  "description": "Expert GitHub PR reviewer (senior engineer + QA) that posts detailed, explained comments directly on your PRs — iterative across rounds, merges only on explicit /prreitor when perfectly clean.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ElAdagioDeJP",
+    "url": "https://github.com/ElAdagioDeJP"
+  },
+  "homepage": "https://github.com/ElAdagioDeJP/Prreitor-Skill",
+  "repository": "https://github.com/ElAdagioDeJP/Prreitor-Skill",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "pull-request",
+    "code-review",
+    "qa",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity"
+  ]
+}
