@@ -42,6 +42,12 @@ how many were skipped); review a draft only if explicitly named. If the user
 named an org/repo in the prompt ("en el repo X"), scope discovery there with
 `-R owner/repo` instead of the current repo.
 
+Search-based listing (`--author`, `--search`) is eventually consistent and can
+miss just-created PRs. Cross-check once: list open PRs plainly
+(`gh pr list --state open --limit 100 --json number,title,url,isDraft,headRefOid,author`)
+and add any whose `author.login` is your login (`gh api user --jq .login`)
+that search missed. Dedupe by number.
+
 No PRs found → say so in one line and stop. Do not invent PRs.
 
 ## 2. Detect the comment language
@@ -67,7 +73,9 @@ gh pr checks <N> -R <owner/repo>
   the repo's stated conventions when present (`AGENTS.md`, `CLAUDE.md`,
   `CONTRIBUTING.md`, lint configs). Judge against *those*, not generic taste.
 - Check CI: failing or pending checks are findings (quote the failing check
-  name; pending checks on an otherwise clean review block merging, §6).
+  name; pending checks on an otherwise clean review block merging, §6). Zero
+  reported checks (`no checks reported`, `gh pr checks` exit 1) means the repo
+  has no CI configured — note it in the summary; it is not itself a finding.
 - If the diff is too large to read whole, page per file:
   `gh api "repos/{owner}/{repo}/pulls/<N>/files?per_page=100"`.
 - Read full changed files when diff context is insufficient to judge
@@ -165,7 +173,9 @@ this hidden marker:
 
 **Formal review state: never.** Do not use `--approve` or
 `--request-changes` — Prreitor comments, the human decides. ("Verdict" above
-is prose inside your comment, not a GitHub review event.)
+is prose inside your comment, not a GitHub review event.) Inline 🔴/🟡
+comments will show up as `COMMENTED` review(s) — expected and fine; the
+prohibition is on `APPROVED` / `CHANGES_REQUESTED` states.
 
 If posting fails midway (auth, permissions, API error): stop, do not retry
 blindly, and report to the user exactly what was posted and what failed.
@@ -179,7 +189,10 @@ Merge **only** when every gate passes, in this order:
    💡 nits do not block (they are still posted in the summary).
 3. **Your own PRs only** — `author` is the authenticated user. Never
    auto-merge anyone else's PR.
-4. **CI green** — `gh pr checks <N>` exits 0 (all pass, none pending/failing).
+4. **CI green** — no failing or pending checks among those reported (with
+   checks configured, `gh pr checks <N>` exits 0). A repo with zero checks
+   configured passes this gate, but the summary must note "no CI checks
+   configured" so the merge is never silent about it.
 5. **Mergeable now** — `mergeable == MERGEABLE`, not a draft, no conflicts;
    branch up to date when the repo requires it.
 
